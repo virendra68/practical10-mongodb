@@ -1,0 +1,64 @@
+### Test requests for the Students API (MongoDB)
+### Use with the VS Code "REST Client" extension: click "Send Request" above each one.
+### MongoDB ids look like 6750a1b2c3d4e5f6a7b8c9d0 – copy a real "_id" from
+### "Get all" and paste it into @id below.
+
+@base = http://localhost:3000/api/students
+@id = PASTE_AN_ID_HERE
+
+### 1. Get all students  → 200
+GET {{base}}
+
+### 2. Get one student  → 200
+GET {{base}}/{{id}}
+
+### 2b. Valid-looking id that doesn't exist  → 404
+GET {{base}}/000000000000000000000000
+
+### 2c. Badly formed id  → 400
+GET {{base}}/abc
+
+### 3. Add a student  → 201
+POST {{base}}
+Content-Type: application/json
+
+{
+  "name": "Sneha Iyer",
+  "email": "sneha@example.com",
+  "course": "BCA"
+}
+
+### 3b. Add the same email again  → 409
+POST {{base}}
+Content-Type: application/json
+
+{
+  "name": "Sneha Copy",
+  "email": "sneha@example.com",
+  "course": "BCA"
+}
+
+### 3c. Missing / invalid fields  → 400
+POST {{base}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email"
+}
+
+### 4. Update a student  → 200
+PUT {{base}}/{{id}}
+Content-Type: application/json
+
+{
+  "name": "Sneha Iyer",
+  "email": "sneha.iyer@example.com",
+  "course": "MCA"
+}
+
+### 5. Delete a student  → 200
+DELETE {{base}}/{{id}}
+
+### 5b. Delete again  → 404
+DELETE {{base}}/{{id}}
